@@ -16,7 +16,7 @@ namespace debugger {
     int disassembleInstruction(const Chunk& chunk, const int offset) {
         std::cout << std::setfill('0')  << std::setw(4) << offset << " ";
         if (offset > 0 && chunk.getLine(offset) == chunk.getLine(offset - 1)) {
-            std::cout <<  "   | ";
+            std::cout <<  "";
         }
         else {
             std::cout << std::setfill('0')  << std::setw(4) << chunk.getLine(offset) << " ";
@@ -50,7 +50,7 @@ namespace debugger {
         uint8_t constant = chunk.readChunk(offset + 1);
         std::cout << name << constant;
         printValue(chunk.readConstant(constant));
-        std::cout << "'\n";
+        std::cout << "\n";
         return offset + 2;
 
     }
@@ -59,4 +59,13 @@ namespace debugger {
         std::cout << value;
     }
 
+    void printStack(VirtualMachine &vm) {
+        auto stack = vm.getStack();
+        for (auto i: stack) {
+            std::cout << "[ ";
+            printValue(i);
+            std::cout << "]";
+        }
+        std::cout << "\n";
+    }
 }

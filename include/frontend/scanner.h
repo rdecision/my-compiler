@@ -14,18 +14,23 @@ class Scanner {
     bool isAtEnd() const {return current >= source.size();}
     char advance();
     bool match(char expected);
-    bool isAlpha(char c);
+    static bool isAlpha(char c);
     char peek() const;
-    char peekNext();
+    char peekNext() const;
     void skipWhitespace();
+    void scannerBootstrapStart();
 
 
     // grammar
     Token identifier();
     Token string();
+    Token number();
 
 
     TokenType identifierType();
+
+    TokenType checkKeyword(int start, int length, const char *remaining, TokenType type);
+
 public:
     Scanner(std::string_view source);
     void scan();

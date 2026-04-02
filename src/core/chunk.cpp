@@ -12,13 +12,13 @@ void Chunk::writeChunk(const std::uint8_t byte, std::uint64_t line) {
         return;
     }
     lineRuns.emplace_back(line, 1);
-}
+} // run length encoding
 
-std::uint8_t Chunk::readChunk(size_t index) const {
+std::uint8_t Chunk::readChunk(const size_t index) const {
     return code.at(index);
 }
 
-Value Chunk::readConstant(size_t index) const {
+Value Chunk::readConstant(const size_t index) const {
     return values.at(index);
 }
 
@@ -31,13 +31,13 @@ size_t Chunk::addConstant(const Value value) {
     return values.size() - 1;
 }
 
-std::uint64_t Chunk::getLine(size_t index) const {
+std::uint64_t Chunk::getLine(const size_t index) const {
     std::uint64_t count = 0;
 
-    for (auto const & lineRun: lineRuns) {
-        count += lineRun.second;
+    for (const auto &[fst, snd]: lineRuns) {
+        count += snd;
         if (index < count) {
-            return lineRun.first;
+            return fst;
         }
     }
     return -1;

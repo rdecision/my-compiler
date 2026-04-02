@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CidrCTestProjectState">
+    <ctestState>
+      <lineNumber testId="path:test/CMakeLists.txt test:test_chunk" value="8" />
+      <lineNumber testId="path:test/CMakeLists.txt test:test_scanner" value="9" />
+    </ctestState>
+  </component>
+</project>

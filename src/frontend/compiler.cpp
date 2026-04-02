@@ -1,10 +1,9 @@
 #include "frontend/compiler.h"
-
 #include <iostream>
 
 bool Compiler::compile(std::string_view source, Chunk& chunk) {
     scanner = Scanner(source);
-    int line = -1;
+    size_t line = -1;
     while (true) {
         Token token = scanner.scanToken();
         if (token.line != line) {

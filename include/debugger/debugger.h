@@ -2,6 +2,7 @@
 #define VM_DEBUGGER_H
 
 #include "core/chunk.h"
+#include "core/virtualmachine.h"
 #include <string_view>
 
 namespace debugger {
@@ -10,8 +11,7 @@ namespace debugger {
     int simpleInstruction(std::string_view name, int offset);
     int constantInstruction(std::string_view name, const Chunk& chunk, int offset);
     void printValue(Value value);
-
-
+    void printStack(VirtualMachine& vm);
 }
 
 #endif

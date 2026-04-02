@@ -6,8 +6,8 @@ std::string file_io::readFile(const std::filesystem::path& path) {
     if (!file) {
         throw std::runtime_error("Could not open file" + path.string());
     }
-    return std::string(std::istreambuf_iterator(file),
-                    std::istreambuf_iterator<char>());
+    return {std::istreambuf_iterator(file),
+                    std::istreambuf_iterator<char>()};
 }
 
 void file_io::runFile(const std::filesystem::path& path) {

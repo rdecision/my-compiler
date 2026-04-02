@@ -11,8 +11,6 @@ VirtualMachine::VirtualMachine(Chunk& chunk) : currentChunk(chunk), ip(chunk.get
     stackTop = stack.data();
 }
 
-
-
 /// TODO: investigate direct threaded code, jump table or computed goto
 
 void VirtualMachine::run() {
@@ -27,14 +25,15 @@ void VirtualMachine::run() {
         printf("\n");
         debugger::disassembleInstruction(currentChunk, static_cast<int>(ip - currentChunk.getCode()));
 #endif
-        uint8_t instruction;
-        switch (instruction = readByte()) {
+        uint8_t instruction = readByte();
+        switch (instruction) {
             case OP_RETURN: {
                 debugger::printValue(pop());
                 printf("\n");
+                break;
             }
             case OP_CONSTANT: {
-                Value constant = readConstant();
+                const Value constant = readConstant();
                 push(constant);
                 break;
             }
@@ -42,26 +41,26 @@ void VirtualMachine::run() {
                 push(-pop()); break;
             }
             case OP_ADD: {
-                double a = pop();
-                double b = pop();
+                const double a = pop();
+                const double b = pop();
                 push (a + b);
                 break;
             }
             case OP_SUBTRACT: {
-                double a = pop();
-                double b = pop();
+                const double a = pop();
+                const double b = pop();
                 push (a - b);
                 break;
             }
             case OP_MULTIPLY: {
-                double a = pop();
-                double b = pop();
+                const double a = pop();
+                const double b = pop();
                 push (a * b);
                 break;
             }
             case OP_DIVIDE: {
-                double a = pop();
-                double b = pop();
+                const double a = pop();
+                const double b = pop();
                 push (a / b);
                 break;
             }

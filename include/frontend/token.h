@@ -43,6 +43,11 @@ struct Token {
         token.error_msg = error_msg;
         return token;
     }
+
+    std::string toString() {
+        return "";
+    }
+
     /// TODO std::ostream operator?
 };
 

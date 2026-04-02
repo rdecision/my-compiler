@@ -14,13 +14,14 @@ class VirtualMachine {
     Value* stackTop {}; /// TODO check if this can be made smart
     // points past the last element
 
-    uint8_t readByte() noexcept {return *ip++;} /// TODO check if macros are faster
+    uint8_t readByte() noexcept {return *ip++;} /// TODO check if macros or templates are faster
     Value readConstant() noexcept {return currentChunk.readConstant(readByte());}
 public:
     [[nodiscard]] Value pop() noexcept {stackTop--; return *stackTop;}
     void push(Value value) noexcept {*stackTop = value; stackTop++;}
     VirtualMachine(Chunk& chunk);
     void run();
+    [[nodiscard]] std::array<Value, STACK_SIZE> getStack() const noexcept {return stack;}
     VirtualMachine(const Chunk&&) = delete;
     VirtualMachine(Chunk&&) = delete;
 };

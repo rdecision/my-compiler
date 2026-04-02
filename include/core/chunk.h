@@ -3,7 +3,6 @@
 
 #include <vector>
 #include "core/value.h"
-#include <cstdint>
 #include <utility>
 
 using std::vector;

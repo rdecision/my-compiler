@@ -10,7 +10,6 @@ enum class InterpretResult {
 };
 
 class Interpreter {
-private:
     VirtualMachine vm;
 public:
     [[nodiscard]] InterpretResult interpret(std::string_view source);
